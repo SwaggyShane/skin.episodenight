@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<color name="primary_background">FFA22A66</color>
+	<color name="secondary_background">33FFB3D7</color>
+	<color name="dialog_tint">FF41162A</color>
+	<color name="button_focus">FFFF8EC4</color>
+	<color name="button_alt_focus">80FF8EC4</color>
+	<color name="selected">FFFF0261</color>
+    <color name="home_background">FF17080F</color>
+    <color name="home_light">FF401128</color>
+    <color name="home_scrim">FF0D0509</color>
+    <color name="home_surface">FF41162A</color>
+    <color name="home_button">994A1C32</color>
+    <color name="home_accent">FFF471B0</color>
+    <color name="home_highlight">FFF0A8CA</color>
+    <color name="home_muted">FFE1ADC6</color>
+    <color name="blue">FFF471B0</color>
+</colors>

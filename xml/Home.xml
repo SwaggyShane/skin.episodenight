@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<window>
+    <defaultcontrol>100</defaultcontrol>
+    <backgroundcolor>home_background</backgroundcolor>
+    <onload>ClearProperty(EpisodeNightLastFolder,Home)</onload>
+    <onload>ClearProperty(EpisodeNightDestination,Home)</onload>
+    <controls>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <aspectratio>stretch</aspectratio>
+            <texture colordiffuse="home_light">episodenight/home-light.png</texture>
+        </control>
+        <control type="multiimage">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>810</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>260</fadetime>
+            <imagepath background="true">$VAR[EpisodeNightHero]</imagepath>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <aspectratio>stretch</aspectratio>
+            <texture colordiffuse="home_scrim">episodenight/home-scrim.png</texture>
+        </control>
+        <control type="label">
+            <left>92</left>
+            <top>48</top>
+            <width>665</width>
+            <height>52</height>
+            <label>EPISODE NIGHT</label>
+            <font>font37</font>
+            <textcolor>home_highlight</textcolor>
+            <aligny>center</aligny>
+        </control>
+        <control type="label">
+            <left>1500</left>
+            <top>52</top>
+            <width>328</width>
+            <height>48</height>
+            <label>$INFO[System.Time]</label>
+            <font>font32</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <align>right</align>
+        </control>
+        <control type="button" id="100">
+            <left>90</left>
+            <top>122</top>
+            <width>260</width>
+            <height>58</height>
+            <label>Next Up</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>104</onleft>
+            <onright>101</onright>
+            <onup>300</onup>
+            <ondown>200</ondown>
+            <onclick>SetFocus(200)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+            <onfocus>SetProperty(EpisodeNightTab,0,Home)</onfocus>
+        </control>
+        <control type="image">
+            <left>197</left>
+            <top>189</top>
+            <width>46</width>
+            <height>3</height>
+            <aspectratio>stretch</aspectratio>
+            <texture colordiffuse="home_accent">colors/white.png</texture>
+            <visible>String.IsEqual(Window(Home).Property(EpisodeNightTab),0) | String.IsEmpty(Window(Home).Property(EpisodeNightTab))</visible>
+        </control>
+        <control type="button" id="101">
+            <left>370</left>
+            <top>122</top>
+            <width>260</width>
+            <height>58</height>
+            <label>Continue Watching</label>
+            <font>font25_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>100</onleft>
+            <onright>102</onright>
+            <onup>300</onup>
+            <ondown>200</ondown>
+            <onclick>SetFocus(200)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+            <onfocus>SetProperty(EpisodeNightTab,1,Home)</onfocus>
+        </control>
+        <control type="image">
+            <left>477</left>
+            <top>189</top>
+            <width>46</width>
+            <height>3</height>
+            <aspectratio>stretch</aspectratio>
+            <texture colordiffuse="home_accent">colors/white.png</texture>
+            <visible>String.IsEqual(Window(Home).Property(EpisodeNightTab),1)</visible>
+        </control>
+        <control type="button" id="102">
+            <left>650</left>
+            <top>122</top>
+            <width>260</width>
+            <height>58</height>
+            <label>Recently Aired</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>101</onleft>
+            <onright>103</onright>
+            <onup>300</onup>
+            <ondown>200</ondown>
+            <onclick>SetFocus(200)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+            <onfocus>SetProperty(EpisodeNightTab,2,Home)</onfocus>
+        </control>
+        <control type="image">
+            <left>757</left>
+            <top>189</top>
+            <width>46</width>
+            <height>3</height>
+            <aspectratio>stretch</aspectratio>
+            <texture colordiffuse="home_accent">colors/white.png</texture>
+            <visible>String.IsEqual(Window(Home).Property(EpisodeNightTab),2)</visible>
+        </control>
+        <control type="button" id="103">
+            <left>930</left>
+            <top>122</top>
+            <width>260</width>
+            <height>58</height>
+            <label>Collections</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>102</onleft>
+            <onright>104</onright>
+            <onup>300</onup>
+            <ondown>200</ondown>
+            <onclick>SetProperty(EpisodeNightDestination,Collections,Home)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktcollection&amp;folderName=Collections,return)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+        <control type="button" id="104">
+            <left>1210</left>
+            <top>122</top>
+            <width>260</width>
+            <height>58</height>
+            <label>Watchlist</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>103</onleft>
+            <onright>100</onright>
+            <onup>300</onup>
+            <ondown>200</ondown>
+            <onclick>SetProperty(EpisodeNightDestination,Watchlist,Home)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktwatchlist&amp;folderName=Watchlist,return)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+        <control type="label">
+            <left>90</left>
+            <top>249</top>
+            <width>874</width>
+            <height>42</height>
+            <label>$VAR[EpisodeNightTabName]</label>
+            <font>font25_title</font>
+            <textcolor>home_highlight</textcolor>
+            <aligny>center</aligny>
+        </control>
+        <control type="fadelabel">
+            <left>90</left>
+            <top>295</top>
+            <width>900</width>
+            <height>92</height>
+            <font>font60</font>
+            <textcolor>white</textcolor>
+            <scrollout>false</scrollout>
+            <scrollspeed>45</scrollspeed>
+            <label>$VAR[EpisodeNightTitle]</label>
+        </control>
+        <control type="label">
+            <left>92</left>
+            <top>390</top>
+            <width>865</width>
+            <height>52</height>
+            <label>$VAR[EpisodeNightSubtitle]</label>
+            <font>font32</font>
+            <textcolor>home_muted</textcolor>
+            <aligny>center</aligny>
+        </control>
+        <control type="textbox">
+            <left>92</left>
+            <top>455</top>
+            <width>690</width>
+            <height>145</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>$INFO[Container(200).ListItem.Plot]</label>
+        </control>
+        <control type="label">
+            <left>92</left>
+            <top>455</top>
+            <width>750</width>
+            <height>58</height>
+            <label>No episodes returned by Umbrella.</label>
+            <font>font27</font>
+            <textcolor>home_muted</textcolor>
+            <aligny>center</aligny>
+            <visible>!Integer.IsGreater(Container(200).NumItems,0)</visible>
+        </control>
+        <control type="list" id="200">
+            <left>82</left>
+            <top>649</top>
+            <width>1750</width>
+            <height>264</height>
+            <orientation>horizontal</orientation>
+            <ondown>300</ondown>
+            <onleft>200</onleft>
+            <onright>200</onright>
+            <onup condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),1)">101</onup>
+            <onup condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),2)">102</onup>
+            <onup>100</onup>
+            <include>EpisodeNightCards</include>
+            <content sortby="$VAR[EpisodeNightSortMethod]" sortorder="descending" target="videos">$VAR[EpisodeNightPath]</content>
+        </control>
+        <control type="label">
+            <left>1460</left>
+            <top>603</top>
+            <width>370</width>
+            <height>36</height>
+            <label>$INFO[Container(200).CurrentItem] / $INFO[Container(200).NumItems]</label>
+            <font>font25_title</font>
+            <textcolor>home_muted</textcolor>
+            <aligny>center</aligny>
+            <align>right</align>
+            <visible>Control.HasFocus(200) + Integer.IsGreater(Container(200).NumItems,0)</visible>
+        </control>
+        <control type="button" id="300">
+            <left>90</left>
+            <top>954</top>
+            <width>270</width>
+            <height>66</height>
+            <label>$VAR[EpisodeNightListAction]</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>305</onleft>
+            <onright>301</onright>
+            <onup>200</onup>
+            <ondown>100</ondown>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+            <onclick>SetProperty(EpisodeNightDestination,$VAR[EpisodeNightTabName],Home)</onclick>
+            <onclick condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),2)">Addon.OpenSettings(plugin.video.umbrella)</onclick>
+            <onclick condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),1)">ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=episodesUnfinished&amp;url=traktunfinished)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=calendar&amp;url=progress%3Flimit%3D250)</onclick>
+        </control>
+        <control type="button" id="301">
+            <left>382</left>
+            <top>954</top>
+            <width>270</width>
+            <height>66</height>
+            <label>Search TV</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>300</onleft>
+            <onright>302</onright>
+            <onup>200</onup>
+            <ondown>100</ondown>
+            <onclick>SetProperty(EpisodeNightDestination,Search TV,Home)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=tvSearch)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+        <control type="button" id="302">
+            <left>674</left>
+            <top>954</top>
+            <width>270</width>
+            <height>66</height>
+            <label>Browse TV</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>301</onleft>
+            <onright>303</onright>
+            <onup>200</onup>
+            <ondown>100</ondown>
+            <onclick>SetProperty(EpisodeNightDestination,Browse TV,Home)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=tvNavigator)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+        <control type="button" id="303">
+            <left>966</left>
+            <top>954</top>
+            <width>270</width>
+            <height>66</height>
+            <label>Movies</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>302</onleft>
+            <onright>304</onright>
+            <onup>200</onup>
+            <ondown>100</ondown>
+            <onclick>SetProperty(EpisodeNightDestination,Movies,Home)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/?action=punchplay_catalog&amp;media_type=movie&amp;category=now_playing)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+        <control type="button" id="304">
+            <left>1258</left>
+            <top>954</top>
+            <width>270</width>
+            <height>66</height>
+            <label>Umbrella</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>303</onleft>
+            <onright>305</onright>
+            <onup>200</onup>
+            <ondown>100</ondown>
+            <onclick>SetProperty(EpisodeNightDestination,Umbrella,Home)</onclick>
+            <onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+        <control type="button" id="305">
+            <left>1550</left>
+            <top>954</top>
+            <width>270</width>
+            <height>66</height>
+            <label>Settings</label>
+            <font>font30_title</font>
+            <align>center</align>
+            <aligny>center</aligny>
+            <textcolor>white</textcolor>
+            <focusedcolor>FF101010</focusedcolor>
+            <onleft>304</onleft>
+            <onright>300</onright>
+            <onup>200</onup>
+            <ondown>100</ondown>
+            <onclick>ActivateWindow(Settings)</onclick>
+            <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
+            <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        </control>
+    </controls>
+</window>
