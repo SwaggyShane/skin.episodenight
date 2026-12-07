@@ -10,10 +10,47 @@
     <expression name="EpisodeNightTraktCollections">String.Contains(Container.FolderPath,&amp;url=traktcollection) | String.Contains(Container.FolderPath,%2Fcollection%2F)</expression>
     <expression name="EpisodeNightTraktWatchlist">String.Contains(Container.FolderPath,&amp;url=traktwatchlist) | String.Contains(Container.FolderPath,%2Fwatchlist%2F)</expression>
     <expression name="EpisodeNightTraktList">[String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=movies&amp;) | String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=tvshows&amp;)] + [$EXP[EpisodeNightTraktCollections] | $EXP[EpisodeNightTraktWatchlist]]</expression>
-    <expression name="EpisodeNightVideoStart">[$EXP[EpisodeNightTraktList] + !String.Contains(Container.FolderPath,%26page%3D)] | $EXP[EpisodeNightUmbrellaHome] | $EXP[EpisodeNightMovieNowPlaying] | $EXP[EpisodeNightBrowseTVHome] | String.IsEqual(Container.FolderPath,plugin://plugin.video.umbrella/?action=tvSearch) | String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=calendar&amp;) | String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=episodesUnfinished&amp;)</expression>
+    <expression name="EpisodeNightQueueList">String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=episodesUnfinished&amp;) | [String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=calendar&amp;) + [String.Contains(Container.FolderPath,url=progress) | String.Contains(Container.FolderPath,url%3Dprogress) | String.Contains(Container.FolderPath,url=mycalendarRecent) | String.Contains(Container.FolderPath,mycalendarRecent)]]</expression>
+    <expression name="EpisodeNightVideoStart">[$EXP[EpisodeNightTraktList] + !String.Contains(Container.FolderPath,%26page%3D)] | $EXP[EpisodeNightUmbrellaHome] | $EXP[EpisodeNightMovieNowPlaying] | $EXP[EpisodeNightBrowseTVHome] | $EXP[EpisodeNightQueueList] | String.IsEqual(Container.FolderPath,plugin://plugin.video.umbrella/?action=tvSearch) | String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=calendar&amp;) | String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=episodesUnfinished&amp;)</expression>
     <expression name="EpisodeNightVideoChild">$EXP[EpisodeNightUmbrellaChild] | [String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/) + !String.IsEmpty(Window(Home).Property(EpisodeNightDestination)) + !$EXP[EpisodeNightVideoStart]]</expression>
     <expression name="EpisodeNightShowMovieFullList">String.IsEqual(Window(Home).Property(EpisodeNightDestination),Movies) + String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/) + !$EXP[EpisodeNightCategoryPage]</expression>
     <expression name="EpisodeNightSearchMenu">String.IsEqual(Container.FolderPath,plugin://plugin.video.umbrella/?action=tvSearch) | String.IsEqual(Container.FolderPath,plugin://plugin.video.umbrella/?action=movieSearch) | String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=movieSearch&amp;)</expression>
+    <include name="EpisodeNightBackCardFace">
+        <param name="fill">home_button</param>
+        <param name="label">white</param>
+        <definition>
+            <control type="image">
+                <left>16</left>
+                <top>16</top>
+                <width>312</width>
+                <height>176</height>
+                <aspectratio>stretch</aspectratio>
+                <texture colordiffuse="$PARAM[fill]" border="16">episodenight/pill-flat.png</texture>
+            </control>
+            <control type="label">
+                <left>16</left>
+                <top>55</top>
+                <width>312</width>
+                <height>80</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>font45</font>
+                <textcolor>$PARAM[label]</textcolor>
+                <label>Back</label>
+            </control>
+            <control type="label">
+                <left>18</left>
+                <top>203</top>
+                <width>306</width>
+                <height>54</height>
+                <label>Previous folder</label>
+                <font>font20_title</font>
+                <textcolor>home_muted</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+            </control>
+        </definition>
+    </include>
     <include name="EpisodeNightCards">
         <param name="art">$VAR[EpisodeNightThumb]</param>
         <param name="title">$VAR[EpisodeNightCardTitle]</param>
@@ -21,61 +58,68 @@
         <param name="use_icon">false</param>
         <definition>
             <itemlayout width="350" height="264">
-                <control type="image">
-                    <left>16</left>
-                    <top>16</top>
-                    <width>312</width>
-                    <height>176</height>
-                    <aspectratio>stretch</aspectratio>
-                    <texture colordiffuse="home_surface">episodenight/card-mask.png</texture>
+                <control type="group">
+                    <visible>ListItem.IsParentFolder</visible>
+                    <include>EpisodeNightBackCardFace</include>
                 </control>
-                <control type="image">
-                    <left>16</left>
-                    <top>16</top>
-                    <width>312</width>
-                    <height>176</height>
-                    <aspectratio>scale</aspectratio>
-                    <texture diffuse="episodenight/card-mask.png">$PARAM[art]</texture>
-                    <visible>![$PARAM[use_icon]]</visible>
-                </control>
-                <control type="image">
-                    <left>116</left>
-                    <top>55</top>
-                    <width>112</width>
-                    <height>98</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture>$PARAM[art]</texture>
-                    <visible>$PARAM[use_icon]</visible>
-                </control>
-                <control type="label">
-                    <left>18</left>
-                    <top>203</top>
-                    <width>306</width>
-                    <height>38</height>
-                    <label>$PARAM[title]</label>
-                    <font>font25_title</font>
-                    <textcolor>white</textcolor>
-                    <aligny>center</aligny>
-                </control>
-                <control type="label">
-                    <left>18</left>
-                    <top>237</top>
-                    <width>306</width>
-                    <height>26</height>
-                    <label>$PARAM[subtitle]</label>
-                    <font>font20_title</font>
-                    <textcolor>home_muted</textcolor>
-                    <aligny>center</aligny>
-                </control>
-                <control type="progress">
-                    <left>27</left>
-                    <top>179</top>
-                    <width>290</width>
-                    <height>5</height>
-                    <info>ListItem.PercentPlayed</info>
-                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
-                    <texturebg>colors/black.png</texturebg>
-                    <midtexture colordiffuse="home_accent">colors/white.png</midtexture>
+                <control type="group">
+                    <visible>!ListItem.IsParentFolder</visible>
+                    <control type="image">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>312</width>
+                        <height>176</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture colordiffuse="home_surface">episodenight/card-mask.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>312</width>
+                        <height>176</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture diffuse="episodenight/card-mask.png">$PARAM[art]</texture>
+                        <visible>![$PARAM[use_icon]]</visible>
+                    </control>
+                    <control type="image">
+                        <left>116</left>
+                        <top>55</top>
+                        <width>112</width>
+                        <height>98</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture>$PARAM[art]</texture>
+                        <visible>$PARAM[use_icon]</visible>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>203</top>
+                        <width>306</width>
+                        <height>38</height>
+                        <label>$PARAM[title]</label>
+                        <font>font25_title</font>
+                        <textcolor>white</textcolor>
+                        <aligny>center</aligny>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>237</top>
+                        <width>306</width>
+                        <height>26</height>
+                        <label>$PARAM[subtitle]</label>
+                        <font>font20_title</font>
+                        <textcolor>home_muted</textcolor>
+                        <aligny>center</aligny>
+                    </control>
+                    <control type="progress">
+                        <left>27</left>
+                        <top>179</top>
+                        <width>290</width>
+                        <height>5</height>
+                        <info>ListItem.PercentPlayed</info>
+                        <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        <texturebg>colors/black.png</texturebg>
+                        <midtexture colordiffuse="home_accent">colors/white.png</midtexture>
+                    </control>
                 </control>
             </itemlayout>
             <focusedlayout width="350" height="264">
@@ -95,61 +139,71 @@
                     <aspectratio>stretch</aspectratio>
                     <texture colordiffuse="home_highlight">episodenight/card-ring.png</texture>
                 </control>
-                <control type="image">
-                    <left>16</left>
-                    <top>16</top>
-                    <width>312</width>
-                    <height>176</height>
-                    <aspectratio>stretch</aspectratio>
-                    <texture colordiffuse="home_surface">episodenight/card-mask.png</texture>
+                <control type="group">
+                    <visible>ListItem.IsParentFolder</visible>
+                    <include content="EpisodeNightBackCardFace">
+                        <param name="fill" value="home_highlight" />
+                        <param name="label" value="FF101010" />
+                    </include>
                 </control>
-                <control type="image">
-                    <left>16</left>
-                    <top>16</top>
-                    <width>312</width>
-                    <height>176</height>
-                    <aspectratio>scale</aspectratio>
-                    <texture diffuse="episodenight/card-mask.png">$PARAM[art]</texture>
-                    <visible>![$PARAM[use_icon]]</visible>
-                </control>
-                <control type="image">
-                    <left>116</left>
-                    <top>55</top>
-                    <width>112</width>
-                    <height>98</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture>$PARAM[art]</texture>
-                    <visible>$PARAM[use_icon]</visible>
-                </control>
-                <control type="label">
-                    <left>18</left>
-                    <top>203</top>
-                    <width>306</width>
-                    <height>38</height>
-                    <label>$PARAM[title]</label>
-                    <font>font25_title</font>
-                    <textcolor>home_highlight</textcolor>
-                    <aligny>center</aligny>
-                </control>
-                <control type="label">
-                    <left>18</left>
-                    <top>237</top>
-                    <width>306</width>
-                    <height>26</height>
-                    <label>$PARAM[subtitle]</label>
-                    <font>font20_title</font>
-                    <textcolor>home_muted</textcolor>
-                    <aligny>center</aligny>
-                </control>
-                <control type="progress">
-                    <left>27</left>
-                    <top>179</top>
-                    <width>290</width>
-                    <height>5</height>
-                    <info>ListItem.PercentPlayed</info>
-                    <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
-                    <texturebg>colors/black.png</texturebg>
-                    <midtexture colordiffuse="home_accent">colors/white.png</midtexture>
+                <control type="group">
+                    <visible>!ListItem.IsParentFolder</visible>
+                    <control type="image">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>312</width>
+                        <height>176</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture colordiffuse="home_surface">episodenight/card-mask.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>312</width>
+                        <height>176</height>
+                        <aspectratio>scale</aspectratio>
+                        <texture diffuse="episodenight/card-mask.png">$PARAM[art]</texture>
+                        <visible>![$PARAM[use_icon]]</visible>
+                    </control>
+                    <control type="image">
+                        <left>116</left>
+                        <top>55</top>
+                        <width>112</width>
+                        <height>98</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture>$PARAM[art]</texture>
+                        <visible>$PARAM[use_icon]</visible>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>203</top>
+                        <width>306</width>
+                        <height>38</height>
+                        <label>$PARAM[title]</label>
+                        <font>font25_title</font>
+                        <textcolor>home_highlight</textcolor>
+                        <aligny>center</aligny>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>237</top>
+                        <width>306</width>
+                        <height>26</height>
+                        <label>$PARAM[subtitle]</label>
+                        <font>font20_title</font>
+                        <textcolor>home_muted</textcolor>
+                        <aligny>center</aligny>
+                    </control>
+                    <control type="progress">
+                        <left>27</left>
+                        <top>179</top>
+                        <width>290</width>
+                        <height>5</height>
+                        <info>ListItem.PercentPlayed</info>
+                        <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        <texturebg>colors/black.png</texturebg>
+                        <midtexture colordiffuse="home_accent">colors/white.png</midtexture>
+                    </control>
                 </control>
             </focusedlayout>
         </definition>
@@ -162,29 +216,45 @@
         <aligny>center</aligny>
         <textcolor>white</textcolor>
         <focusedcolor>FF101010</focusedcolor>
-        <texturefocus colordiffuse="home_highlight">episodenight/pill.png</texturefocus>
-        <texturenofocus colordiffuse="home_button">episodenight/pill.png</texturenofocus>
+        <texturefocus colordiffuse="home_highlight">episodenight/pill-flat.png</texturefocus>
+        <texturenofocus colordiffuse="home_button">episodenight/pill-flat.png</texturenofocus>
     </include>
     <include name="EpisodeNightScreenHeader">
-        <control type="label">
-            <left>92</left>
-            <top>48</top>
-            <width>665</width>
-            <height>52</height>
-            <font>font37</font>
-            <textcolor>home_highlight</textcolor>
-            <label>EPISODE NIGHT</label>
-            <aligny>center</aligny>
+        <control type="image">
+            <left>78</left>
+            <top>16</top>
+            <width>316</width>
+            <height>96</height>
+            <aspectratio>stretch</aspectratio>
+            <texture>episodenight/logo_header_v2.png</texture>
         </control>
-        <control type="label">
-            <left>1500</left>
-            <top>48</top>
-            <width>328</width>
-            <height>52</height>
-            <font>font32</font>
-            <label>$INFO[System.Time]</label>
-            <align>right</align>
-            <aligny>center</aligny>
+        <control type="group">
+            <left>1280</left>
+            <top>28</top>
+            <width>548</width>
+            <height>80</height>
+            <control type="label">
+                <left>0</left>
+                <top>6</top>
+                <width>548</width>
+                <height>28</height>
+                <font>font20_title</font>
+                <textcolor>home_muted</textcolor>
+                <label>$INFO[System.Date(ddd d mmm)]</label>
+                <align>right</align>
+                <aligny>center</aligny>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>34</top>
+                <width>548</width>
+                <height>40</height>
+                <font>font32</font>
+                <textcolor>white</textcolor>
+                <label>$INFO[System.Time]</label>
+                <align>right</align>
+                <aligny>center</aligny>
+            </control>
         </control>
     </include>
     <include name="EpisodeNightVideoView">
@@ -273,17 +343,19 @@
             <height>264</height>
             <orientation>horizontal</orientation>
             <viewtype label="Episode Night">list</viewtype>
-            <visible>!$EXP[EpisodeNightCategoryPage] + !$EXP[EpisodeNightTraktList]</visible>
+            <visible>!$EXP[EpisodeNightCategoryPage] + !$EXP[EpisodeNightTraktList] + !$EXP[EpisodeNightQueueList]</visible>
             <onleft>50</onleft>
             <onright>50</onright>
-            <onup condition="$EXP[EpisodeNightVideoChild]">50614</onup>
+            <onup condition="Control.IsVisible(50617)">50617</onup>
             <onup condition="!$EXP[EpisodeNightVideoChild]">9000</onup>
+            <onleft condition="Control.IsVisible(50617)">50617</onleft>
             <ondown>50610</ondown>
+            <animation effect="slide" end="350,0" time="0" condition="Control.IsVisible(50617)">Conditional</animation>
             <include content="EpisodeNightCards">
                 <param name="art" value="$VAR[EpisodeNightVideoCardArt]" />
                 <param name="title" value="$VAR[EpisodeNightVideoTitle]" />
                 <param name="use_icon" value="$EXP[EpisodeNightNavigationItem] | $EXP[EpisodeNightSearchMenu]" />
-                <param name="subtitle" value="$VAR[EpisodeNightVideoDetails]" />
+                <param name="subtitle" value="$VAR[EpisodeNightCardSubtitle]" />
             </include>
         </control>
     </include>
@@ -306,6 +378,17 @@
                 <font>font27</font>
                 <aligny>center</aligny>
                 <textcolor>$PARAM[color]</textcolor>
+                <label>Back</label>
+                <visible>ListItem.IsParentFolder</visible>
+            </control>
+            <control type="label">
+                <left>24</left>
+                <top>0</top>
+                <right>160</right>
+                <height>56</height>
+                <font>font27</font>
+                <aligny>center</aligny>
+                <textcolor>$PARAM[color]</textcolor>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>!ListItem.IsParentFolder</visible>
             </control>
@@ -319,6 +402,7 @@
                 <aligny>center</aligny>
                 <textcolor>home_highlight</textcolor>
                 <label>$INFO[ListItem.Rating,,/10]</label>
+                <visible>!ListItem.IsParentFolder</visible>
             </control>
         </definition>
     </include>
@@ -340,7 +424,6 @@
                 <left>1368</left>
                 <include>EpisodeNightTraktListTab</include>
                 <label>$VAR[EpisodeNightTraktTVTab]</label>
-                <onleft condition="$EXP[EpisodeNightVideoChild]">50614</onleft>
                 <onleft>50616</onleft>
                 <onright>50616</onright>
                 <onclick condition="!String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/?action=tvshows&amp;)">Container.Update(plugin://plugin.video.umbrella/?action=tvshows&amp;url=$VAR[EpisodeNightTraktListUrl]&amp;folderName=$VAR[EpisodeNightTraktListName],replace)</onclick>
@@ -387,11 +470,119 @@
                 <control type="image">
                     <width>1750</width>
                     <height>56</height>
-                    <texture colordiffuse="home_button" border="16">episodenight/pill.png</texture>
+                    <texture colordiffuse="home_button" border="16">episodenight/pill-flat.png</texture>
                     <visible>Control.HasFocus(57) + !ListItem.IsParentFolder</visible>
                 </control>
                 <include content="EpisodeNightTraktListRow">
                     <param name="color" value="home_highlight" />
+                </include>
+            </focusedlayout>
+        </control>
+    </include>
+
+    <include name="EpisodeNightQueueListRow">
+        <param name="color">white</param>
+        <param name="detail_color">home_muted</param>
+        <definition>
+            <control type="label">
+                <left>24</left>
+                <top>0</top>
+                <width>720</width>
+                <height>56</height>
+                <font>font27</font>
+                <aligny>center</aligny>
+                <textcolor>$PARAM[color]</textcolor>
+                <label>Back</label>
+                <visible>ListItem.IsParentFolder</visible>
+            </control>
+            <control type="label">
+                <left>24</left>
+                <top>0</top>
+                <width>720</width>
+                <height>56</height>
+                <font>font27</font>
+                <aligny>center</aligny>
+                <textcolor>$PARAM[color]</textcolor>
+                <label>$VAR[EpisodeNightVideoTitle]</label>
+                <visible>!ListItem.IsParentFolder</visible>
+            </control>
+            <control type="label">
+                <left>760</left>
+                <top>0</top>
+                <width>780</width>
+                <height>56</height>
+                <font>font25_title</font>
+                <aligny>center</aligny>
+                <textcolor>$PARAM[detail_color]</textcolor>
+                <label>$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]$INFO[ListItem.Title,  •  ]</label>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Episode)</visible>
+            </control>
+            <control type="label">
+                <right>24</right>
+                <top>0</top>
+                <width>112</width>
+                <height>56</height>
+                <font>font25_title</font>
+                <align>right</align>
+                <aligny>center</aligny>
+                <textcolor>home_highlight</textcolor>
+                <label>$INFO[ListItem.Rating,,/10]</label>
+                <visible>!ListItem.IsParentFolder</visible>
+            </control>
+        </definition>
+    </include>
+    <include name="EpisodeNightQueueListView">
+        <control type="group">
+            <visible>Control.IsVisible(58)</visible>
+            <include>EpisodeNightScreenHeader</include>
+            <control type="label">
+                <left>92</left>
+                <top>115</top>
+                <width>1200</width>
+                <height>60</height>
+                <font>font37</font>
+                <textcolor>home_highlight</textcolor>
+                <aligny>center</aligny>
+                <label>$INFO[Window(Home).Property(EpisodeNightDestination)]</label>
+            </control>
+            <control type="label">
+                <left>104</left>
+                <top>220</top>
+                <width>1000</width>
+                <height>56</height>
+                <font>font27</font>
+                <textcolor>home_muted</textcolor>
+                <label>No episodes in this list.</label>
+                <visible>!Integer.IsGreater(Container(58).NumItems,0)</visible>
+            </control>
+        </control>
+        <control type="list" id="58">
+            <left>82</left>
+            <top>212</top>
+            <width>1750</width>
+            <height>728</height>
+            <orientation>vertical</orientation>
+            <viewtype label="Episode Queue">list</viewtype>
+            <visible>$EXP[EpisodeNightQueueList]</visible>
+            <onleft>58</onleft>
+            <onright>58</onright>
+            <onup condition="Integer.IsGreater(Container(58).CurrentItem,1)">58</onup>
+            <onup>9000</onup>
+            <ondown condition="Integer.IsGreater(Container(58).NumItems,Container(58).CurrentItem)">58</ondown>
+            <ondown>50610</ondown>
+            <itemlayout width="1750" height="56">
+                <include>EpisodeNightQueueListRow</include>
+            </itemlayout>
+            <focusedlayout width="1750" height="56">
+                <control type="image">
+                    <width>1750</width>
+                    <height>56</height>
+                    <texture colordiffuse="home_button" border="16">episodenight/pill-flat.png</texture>
+                    <visible>Control.HasFocus(58) + !ListItem.IsParentFolder</visible>
+                </control>
+                <include content="EpisodeNightQueueListRow">
+                    <param name="color" value="home_highlight" />
+                    <param name="detail_color" value="home_highlight" />
                 </include>
             </focusedlayout>
         </control>
@@ -405,7 +596,7 @@
                 <left>90</left>
                 <top>963</top>
                 <include>EpisodeNightShortcut</include>
-                <label>Back</label>
+                <label>Home</label>
                 <onclick>ActivateWindow(Home)</onclick>
                 <onup>$PARAM[up]</onup>
                 <onright>$PARAM[right]</onright>
@@ -434,19 +625,28 @@
     </include>
     <include name="EpisodeNightVideoActions">
         <control type="group">
-            <visible>Control.IsVisible(50) | Control.IsVisible(56) | Control.IsVisible(57)</visible>
-            <control type="button" id="50614">
-                <left>1608</left>
-                <top>112</top>
-                <include>EpisodeNightParentBackStyle</include>
-                <animation effect="slide" end="-480,0" time="0" condition="Control.IsVisible(57)">Conditional</animation>
-                <onright condition="Control.IsVisible(57)">50615</onright>
-                <onclick>SetFocus($VAR[EpisodeNightVideoControl])</onclick>
+            <visible>Control.IsVisible(50) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
+            <!-- Row back card when the plugin directory has no parent-folder list item. -->
+            <control type="button" id="50617">
+                <left>98</left>
+                <top>665</top>
+                <width>312</width>
+                <height>176</height>
+                <font>font37</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>white</textcolor>
+                <focusedcolor>FF101010</focusedcolor>
+                <label>Back</label>
+                <texturefocus colordiffuse="home_highlight" border="16">episodenight/pill-flat.png</texturefocus>
+                <texturenofocus colordiffuse="home_button" border="16">episodenight/pill-flat.png</texturenofocus>
+                <onright>50</onright>
+                <onup>9000</onup>
+                <ondown>50610</ondown>
                 <onclick condition="$EXP[EpisodeNightUmbrellaChild]">Container.Update(plugin://plugin.video.umbrella/,replace)</onclick>
                 <onclick condition="!$EXP[EpisodeNightUmbrellaChild] + $EXP[EpisodeNightMovieCategories]">Container.Update(plugin://plugin.video.umbrella/?action=punchplay_catalog&amp;media_type=movie&amp;category=now_playing,replace)</onclick>
                 <onclick condition="!$EXP[EpisodeNightUmbrellaChild] + !$EXP[EpisodeNightMovieCategories]">Action(ParentDir)</onclick>
-                <ondown>SetFocus($VAR[EpisodeNightVideoControl])</ondown>
-                <visible>$EXP[EpisodeNightVideoChild]</visible>
+                <visible>Control.IsVisible(50) + $EXP[EpisodeNightVideoChild] + !Container(50).HasParent</visible>
             </control>
             <include content="EpisodeNightHomeBack">
                 <param name="up" value="SetFocus($VAR[EpisodeNightVideoControl])" />
@@ -485,7 +685,19 @@
                 <top>9</top>
                 <width>332</width>
                 <height>158</height>
-                <texture colordiffuse="$PARAM[fill]" border="16">episodenight/pill.png</texture>
+                <texture colordiffuse="$PARAM[fill]" border="16">episodenight/pill-flat.png</texture>
+            </control>
+            <control type="label">
+                <left>20</left>
+                <top>9</top>
+                <width>310</width>
+                <height>158</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>font37</font>
+                <textcolor>$PARAM[label]</textcolor>
+                <label>Back</label>
+                <visible>ListItem.IsParentFolder</visible>
             </control>
             <control type="image">
                 <left>24</left>
@@ -494,6 +706,7 @@
                 <height>75</height>
                 <aspectratio>keep</aspectratio>
                 <texture>$INFO[ListItem.Icon]</texture>
+                <visible>!ListItem.IsParentFolder</visible>
             </control>
             <control type="textbox">
                 <left>20</left>
@@ -504,6 +717,7 @@
                 <font>font25_title</font>
                 <textcolor>$PARAM[label]</textcolor>
                 <label>$INFO[ListItem.Label]</label>
+                <visible>!ListItem.IsParentFolder</visible>
             </control>
         </definition>
     </include>
@@ -545,7 +759,6 @@
             <pagecontrol>50613</pagecontrol>
             <onleft>56</onleft>
             <onright>56</onright>
-            <onup condition="$EXP[EpisodeNightVideoChild]">50614</onup>
             <onup condition="!$EXP[EpisodeNightVideoChild]">9000</onup>
             <ondown>50610</ondown>
             <itemlayout width="350" height="188">

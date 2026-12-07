@@ -8,9 +8,9 @@
 		<radioposx>370</radioposx>
 		<aligny>center</aligny>
 		<invalidcolor>invalid</invalidcolor>
-		<texturefocus border="20" colordiffuse="button_focus">episodenight/pill.png</texturefocus>
+		<texturefocus border="20" colordiffuse="button_focus">episodenight/pill-flat.png</texturefocus>
 		<texturenofocus />
-		<alttexturefocus border="20" colordiffuse="button_focus">episodenight/pill.png</alttexturefocus>
+		<alttexturefocus border="20" colordiffuse="button_focus">episodenight/pill-flat.png</alttexturefocus>
 		<alttexturenofocus></alttexturenofocus>
 	</include>
 	<include name="PVRQuickNavItemsCommon">

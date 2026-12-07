@@ -977,7 +977,7 @@
 		</control>
 	</include>
 	<include name="TopBar">
-		<param name="sublabel">$INFO[Container.SortMethod,$LOCALIZE[31022]: ,  ∙  ]$INFO[Container.CurrentItem,, / ]$INFO[Container.NumItems]</param>
+		<param name="sublabel">$INFO[Container.SortMethod,$LOCALIZE[31022]: ,  âˆ™  ]$INFO[Container.CurrentItem,, / ]$INFO[Container.NumItems]</param>
 		<definition>
 			<control type="group">
 				<animation effect="slide" end="0,-112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
@@ -991,15 +991,20 @@
 					<texture>frame/InfoBar.png</texture>
 					<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
 				</control>
-				<control type="label">
-					<left>90</left>
-					<top>16</top>
-					<width>500</width>
-					<height>38</height>
-					<font>font25_title</font>
-					<textcolor>home_highlight</textcolor>
-					<label>EPISODE NIGHT</label>
+				<control type="group">
+					<left>78</left>
+					<top>4</top>
+					<width>320</width>
+					<height>64</height>
 					<visible>!Window.IsActive(home)</visible>
+					<control type="image">
+						<left>0</left>
+						<top>4</top>
+						<width>171</width>
+						<height>52</height>
+						<aspectratio>stretch</aspectratio>
+						<texture>episodenight/logo_header-sm_v2.png</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<width>900</width>
@@ -1638,7 +1643,7 @@
 				<top>10</top>
 				<width>380</width>
 				<height>218</height>
-				<texture border="18" colordiffuse="home_surface">episodenight/pill.png</texture>
+				<texture border="18" colordiffuse="home_surface">episodenight/pill-flat.png</texture>
 			</control>
 			<control type="image">
 				<centerleft>50%</centerleft>
@@ -1666,7 +1671,7 @@
 				<top>10</top>
 				<width>380</width>
 				<height>218</height>
-				<texture border="18" colordiffuse="home_highlight">episodenight/pill.png</texture>
+				<texture border="18" colordiffuse="home_highlight">episodenight/pill-flat.png</texture>
 			</control>
 			<control type="image">
 				<centerleft>50%</centerleft>

@@ -1,7 +1,7 @@
-Episode Night 0.3.0 for Kodi 21.3 Omega.
+Episode Night 0.3.4 for Kodi 21.3 Omega.
 Based on Estuary 4.0.0 from Kodi 21.3, by phil65, Ichabod Fletchman and Team Kodi.
 Upstream source: https://github.com/xbmc/xbmc/tree/21.3-Omega/addons/skin.estuary
-Changes: custom 16:9 Home.xml, home variables and add-on manifest. The ZIP contains the skin source.
+Features include a TV-first home screen, a date and time header, and rounded buttons with shortcut icons and mint focus indicators.
 Use left/right to choose a TV tab. Press A to enter the row. Move down for shortcuts.
 Open Full List opens the selected Umbrella directory, including any Umbrella pagination.
 Next Up lists the next episode per tracked show. Recently Aired uses the Trakt recent calendar.

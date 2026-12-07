@@ -801,38 +801,56 @@
     <variable name="EpisodeNightSortMethod">
         <!-- Kodi uses the full air date when sorting episodes by year. -->
         <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),1) | String.IsEqual(Window(Home).Property(EpisodeNightTab),2)">none</value>
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),3) | String.IsEqual(Window(Home).Property(EpisodeNightTab),4)">title</value>
         <value>year</value>
     </variable>
     <variable name="EpisodeNightPath">
         <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),1)">plugin://plugin.video.umbrella/?action=episodesUnfinished&amp;url=traktunfinished</value>
         <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),2)">plugin://plugin.video.umbrella/?action=calendar&amp;url=mycalendarRecent</value>
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),3)">plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktcollection&amp;folderName=Collections</value>
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),4)">plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktwatchlist&amp;folderName=Watchlist</value>
         <value>plugin://plugin.video.umbrella/?action=calendar&amp;url=progress%3Flimit%3D250</value>
     </variable>
     <variable name="EpisodeNightHero">
         <value condition="!String.IsEmpty(Container(200).ListItem.Art(tvshow.fanart))">$INFO[Container(200).ListItem.Art(tvshow.fanart)]</value>
         <value condition="!String.IsEmpty(Container(200).ListItem.Art(fanart))">$INFO[Container(200).ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(Container(200).ListItem.Art(poster))">$INFO[Container(200).ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container(200).ListItem.Art(thumb))">$INFO[Container(200).ListItem.Art(thumb)]</value>
     </variable>
     <variable name="EpisodeNightTabName">
         <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),1)">Continue Watching</value>
         <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),2)">Recently Aired</value>
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),3)">Collections</value>
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),4)">Watchlist</value>
         <value>Next Up</value>
     </variable>
     <variable name="EpisodeNightListAction">
-        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),2)">Widget Settings</value>
         <value>Open Full List</value>
     </variable>
+    <variable name="EpisodeNightEmptyLabel">
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),3) | String.IsEqual(Window(Home).Property(EpisodeNightTab),4)">No titles returned by Umbrella.</value>
+        <value>No episodes returned by Umbrella.</value>
+    </variable>
     <variable name="EpisodeNightCardTitle">
+        <value condition="ListItem.IsParentFolder">Back</value>
         <value condition="!String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
         <value>$INFO[ListItem.Label]</value>
+    </variable>
+    <variable name="EpisodeNightCardSubtitle">
+        <value condition="ListItem.IsParentFolder">Previous folder</value>
+        <value condition="!String.IsEmpty(ListItem.Episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]$INFO[ListItem.Rating,  • ,/10]</value>
+        <value condition="!String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Year]$INFO[ListItem.Rating,  • ,/10]</value>
+        <value>$INFO[ListItem.Year]</value>
     </variable>
     <variable name="EpisodeNightTitle">
         <value condition="!String.IsEmpty(Container(200).ListItem.TVShowTitle)">$INFO[Container(200).ListItem.TVShowTitle]</value>
         <value condition="Integer.IsGreater(Container(200).NumItems,0)">$INFO[Container(200).ListItem.Label]</value>
+        <value condition="String.IsEqual(Window(Home).Property(EpisodeNightTab),3) | String.IsEqual(Window(Home).Property(EpisodeNightTab),4)">Pick a title</value>
         <value>Your TV queue</value>
     </variable>
     <variable name="EpisodeNightSubtitle">
-        <value condition="!String.IsEmpty(Container(200).ListItem.TVShowTitle)">$INFO[Container(200).ListItem.Season,S]$INFO[Container(200).ListItem.Episode, E]$INFO[Container(200).ListItem.Title,  •  ]</value>
+        <value condition="!String.IsEmpty(Container(200).ListItem.TVShowTitle) + !String.IsEmpty(Container(200).ListItem.Episode)">$INFO[Container(200).ListItem.Season,S]$INFO[Container(200).ListItem.Episode, E]$INFO[Container(200).ListItem.Title,  •  ]$INFO[Container(200).ListItem.Rating,  • ,/10]</value>
+        <value condition="Integer.IsGreater(Container(200).NumItems,0)">$INFO[Container(200).ListItem.Year]$INFO[Container(200).ListItem.Genre,  •  ]$INFO[Container(200).ListItem.Rating,  • ,/10]</value>
     </variable>
     <variable name="EpisodeNightThumb">
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
@@ -842,13 +860,17 @@
     </variable>
     <variable name="EpisodeNightVideoFanart">
         <value condition="!String.IsEmpty(Container(50).ListItem.Art(fanart))">$INFO[Container(50).ListItem.Art(fanart)]</value>
-        <value>$INFO[Container(50).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!String.IsEmpty(Container(50).ListItem.Art(tvshow.fanart))">$INFO[Container(50).ListItem.Art(tvshow.fanart)]</value>
+        <value>$INFO[Container(50).ListItem.Art(poster)]</value>
     </variable>
     <variable name="EpisodeNightVideoDetails">
-        <value condition="!String.IsEmpty(ListItem.TVShowTitle) + !String.IsEmpty(ListItem.Episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]$INFO[ListItem.Title,  •  ]</value>
-        <value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  •  ]</value>
+        <value condition="ListItem.IsParentFolder">Previous folder</value>
+        <value condition="!String.IsEmpty(ListItem.TVShowTitle) + !String.IsEmpty(ListItem.Episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]$INFO[ListItem.Title,  •  ]$INFO[ListItem.Rating,  • ,/10]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | !String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  •  ]$INFO[ListItem.Rating,  • ,/10]</value>
+        <value condition="!String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Rating,,/10]</value>
     </variable>
     <variable name="EpisodeNightVideoCardArt">
+        <value condition="!String.IsEmpty(ListItem.Art(poster)) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,movie)]">$INFO[ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
@@ -866,6 +888,7 @@
         <value>50</value>
     </variable>
     <variable name="EpisodeNightVideoControl">
+        <value condition="Control.IsVisible(58)">58</value>
         <value condition="Control.IsVisible(57)">57</value>
         <value condition="Control.IsVisible(56)">56</value>
         <value>50</value>

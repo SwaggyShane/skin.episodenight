@@ -18,12 +18,18 @@
     <timer>
         <name>episodenight_folder_focus</name>
         <description>Focus the first result when a new Episode Night directory opens</description>
-        <start reset="true">Window.IsVisible(videos) + !System.HasActiveModalDialog + String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/) + !String.IsEmpty(Window(Home).Property(EpisodeNightDestination)) + !String.IsEqual(Container.FolderPath,Window(Home).Property(EpisodeNightLastFolder)) + [Control.IsVisible(50) | Control.IsVisible(56)]</start>
+        <start reset="true">Window.IsVisible(videos) + !System.HasActiveModalDialog + String.StartsWith(Container.FolderPath,plugin://plugin.video.umbrella/) + !String.IsEmpty(Window(Home).Property(EpisodeNightDestination)) + !String.IsEqual(Container.FolderPath,Window(Home).Property(EpisodeNightLastFolder)) + [Control.IsVisible(50) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)]</start>
         <stop>true</stop>
         <onstart>SetProperty(EpisodeNightLastFolder,$ESCINFO[Container.FolderPath],Home)</onstart>
+        <onstart condition="$EXP[EpisodeNightTraktList] + !Control.IsVisible(57)">Container.SetViewMode(57)</onstart>
+        <onstart condition="$EXP[EpisodeNightQueueList] + !Control.IsVisible(58)">Container.SetViewMode(58)</onstart>
         <onstart condition="Control.IsVisible(50) + Container(50).HasParent">Control.SetFocus(50,1,absolute)</onstart>
         <onstart condition="Control.IsVisible(50) + !Container(50).HasParent">Control.SetFocus(50,0,absolute)</onstart>
         <onstart condition="Control.IsVisible(56) + Container(56).HasParent">Control.SetFocus(56,1,absolute)</onstart>
         <onstart condition="Control.IsVisible(56) + !Container(56).HasParent">Control.SetFocus(56,0,absolute)</onstart>
+        <onstart condition="Control.IsVisible(57) + Container(57).HasParent">Control.SetFocus(57,1,absolute)</onstart>
+        <onstart condition="Control.IsVisible(57) + !Container(57).HasParent">Control.SetFocus(57,0,absolute)</onstart>
+        <onstart condition="Control.IsVisible(58) + Container(58).HasParent">Control.SetFocus(58,1,absolute)</onstart>
+        <onstart condition="Control.IsVisible(58) + !Container(58).HasParent">Control.SetFocus(58,0,absolute)</onstart>
     </timer>
 </timers>
